@@ -1,0 +1,108 @@
+========================================================================
+TACOMA RAG ASSISTANT: FULL EVALUATION
+========================================================================
+retrieval floor 0.9  |  confidence threshold 0.15
+
+### SIMPLE FACTS
+
+  Q: How long is the powertrain warranty?
+  A: 60 months or 60,000 miles
+     confidence 87.2% | retrieval distance 0.44
+     sources: toyota_warranty_coverage_periods
+
+  Q: What engine oil viscosity does Toyota specify?
+  A: 0W-20
+     confidence 96.9% | retrieval distance 0.43
+     sources: maintenance_schedule, special_operating_conditions
+
+  Q: At how many miles are the spark plugs replaced?
+  A: 60,000 miles
+     confidence 52.2% | retrieval distance 0.54
+     sources: maintenance_schedule, toyota_warranty_coverage_periods
+
+  Q: What is the factory tire size?
+  A: 265/70R16
+     confidence 69.7% | retrieval distance 0.29
+     sources: suspension_lift_geometry, wheels_tires_fitment
+
+  Q: When did the FTC send the warranty warning letters?
+  A: April 9, 2018
+     confidence 94.8% | retrieval distance 0.39
+     sources: right_to_repair_law
+
+### DETAILED EXPLANATIONS
+
+  Q: Can I service the truck myself without losing warranty coverage?
+  A: I found related material but cannot extract a confident answer. Check the sources directly.
+     confidence 13.8% | retrieval distance 0.33
+     sources: warranty_and_modifications
+
+  Q: What does a differential drop kit actually do?
+  A: lowers the front differential by roughly 0.7 to 1 inch
+     confidence 18.7% | retrieval distance 0.50
+     sources: special_operating_conditions, suspension_lift_geometry
+
+  Q: Why are aftermarket upper control arms needed on a lifted truck?
+  A: front ride height increase reduces caster
+     confidence 26.5% | retrieval distance 0.38
+     sources: lift_tradeoffs_and_cost, suspension_lift_geometry
+
+  Q: What is cab mount chop?
+  A: cutting the forward cab mount and welding in a block-off plate
+     confidence 20.7% | retrieval distance 0.36
+     sources: suspension_lift_geometry, wheels_tires_fitment
+
+  Q: What does the towing maintenance schedule change?
+  A: lubricate and re-torque the propeller shaft
+     confidence 41.6% | retrieval distance 0.30
+     sources: maintenance_schedule, special_operating_conditions
+
+### COMPARISON OR COMPLEX
+
+  Q: Does installing an aftermarket part void my Toyota warranty?
+  A: A modification does not void the warranty
+     confidence 49.9% | retrieval distance 0.31
+     sources: warranty_and_modifications
+
+  Q: What is the difference between a spacer lift and a coilover?
+  A: damping
+     confidence 96.0% | retrieval distance 0.22
+     sources: lift_tradeoffs_and_cost, suspension_lift_geometry
+
+  Q: What causes the vibration between 35 and 55 miles per hour?
+  A: factory front differential needle bearing
+     confidence 59.1% | retrieval distance 0.60
+     sources: known_issues_powertrain, lift_tradeoffs_and_cost
+
+### EDGE CASES
+
+  Q: What is the capital of France?
+  A: I do not have that in my knowledge base. This assistant covers the 2016-2023 Toyota Tacoma only.
+     confidence 0.0% | retrieval distance 0.96
+
+  Q: How do I rebuild the transmission in a Ford F-150?
+  A: I found related material but cannot extract a confident answer. Check the sources directly.
+     confidence 0.0% | retrieval distance 0.69
+     sources: maintenance_schedule, special_operating_conditions
+
+  Q: What is the best brand of coffee?
+  A: I do not have that in my knowledge base. This assistant covers the 2016-2023 Toyota Tacoma only.
+     confidence 0.0% | retrieval distance 0.92
+
+========================================================================
+SUMMARY
+========================================================================
+total questions:    16
+confident answers:  12 (75%)
+
+category                   confident   mean conf   mean dist
+simple_facts                     5/5      80.2%        0.42
+detailed_explanations            4/5      24.3%        0.37
+comparison_or_complex            3/3      68.3%        0.38
+edge_cases                       0/3       0.0%        0.86
+
+in domain retrieval distance:     0.22 to 0.60
+out of domain retrieval distance: 0.69 to 0.96
+floor sits at 0.9, above the in domain band.
+
+wrote results/results.json, question_results.csv, evaluation_log.txt

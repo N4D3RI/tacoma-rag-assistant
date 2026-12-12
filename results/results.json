@@ -1,0 +1,221 @@
+{
+  "config": {
+    "retrieval_floor": 0.9,
+    "confidence_threshold": 0.15
+  },
+  "totals": {
+    "questions": 16,
+    "confident": 12,
+    "confident_rate": 0.75
+  },
+  "per_category": {
+    "simple_facts": {
+      "questions": 5,
+      "confident": 5,
+      "mean_confidence": 0.8019,
+      "mean_retrieval_distance": 0.4175
+    },
+    "detailed_explanations": {
+      "questions": 5,
+      "confident": 4,
+      "mean_confidence": 0.2425,
+      "mean_retrieval_distance": 0.3737
+    },
+    "comparison_or_complex": {
+      "questions": 3,
+      "confident": 3,
+      "mean_confidence": 0.6832,
+      "mean_retrieval_distance": 0.378
+    },
+    "edge_cases": {
+      "questions": 3,
+      "confident": 0,
+      "mean_confidence": 0.0,
+      "mean_retrieval_distance": 0.8555
+    }
+  },
+  "questions": [
+    {
+      "question": "How long is the powertrain warranty?",
+      "sources": [
+        "toyota_warranty_coverage_periods"
+      ],
+      "is_confident": true,
+      "retrieval_distance": 0.4362296462059021,
+      "answer": "60 months or 60,000 miles",
+      "confidence": 0.872451901435852,
+      "category": "simple_facts"
+    },
+    {
+      "question": "What engine oil viscosity does Toyota specify?",
+      "sources": [
+        "maintenance_schedule",
+        "special_operating_conditions"
+      ],
+      "is_confident": true,
+      "retrieval_distance": 0.42931973934173584,
+      "answer": "0W-20",
+      "confidence": 0.9693983910692623,
+      "category": "simple_facts"
+    },
+    {
+      "question": "At how many miles are the spark plugs replaced?",
+      "sources": [
+        "maintenance_schedule",
+        "toyota_warranty_coverage_periods"
+      ],
+      "is_confident": true,
+      "retrieval_distance": 0.5397076606750488,
+      "answer": "60,000 miles",
+      "confidence": 0.5222311019897461,
+      "category": "simple_facts"
+    },
+    {
+      "question": "What is the factory tire size?",
+      "sources": [
+        "suspension_lift_geometry",
+        "wheels_tires_fitment"
+      ],
+      "is_confident": true,
+      "retrieval_distance": 0.2919055223464966,
+      "answer": "265/70R16",
+      "confidence": 0.6971555352210999,
+      "category": "simple_facts"
+    },
+    {
+      "question": "When did the FTC send the warranty warning letters?",
+      "sources": [
+        "right_to_repair_law"
+      ],
+      "is_confident": true,
+      "retrieval_distance": 0.3903065323829651,
+      "answer": "April 9, 2018",
+      "confidence": 0.9484813809394836,
+      "category": "simple_facts"
+    },
+    {
+      "question": "Can I service the truck myself without losing warranty coverage?",
+      "sources": [
+        "warranty_and_modifications"
+      ],
+      "is_confident": false,
+      "retrieval_distance": 0.3262721300125122,
+      "answer": "I found related material but cannot extract a confident answer. Check the sources directly.",
+      "confidence": 0.1380060464143753,
+      "category": "detailed_explanations"
+    },
+    {
+      "question": "What does a differential drop kit actually do?",
+      "sources": [
+        "special_operating_conditions",
+        "suspension_lift_geometry"
+      ],
+      "is_confident": true,
+      "retrieval_distance": 0.49615490436553955,
+      "answer": "lowers the front differential by roughly 0.7 to 1 inch",
+      "confidence": 0.1874852329492569,
+      "category": "detailed_explanations"
+    },
+    {
+      "question": "Why are aftermarket upper control arms needed on a lifted truck?",
+      "sources": [
+        "lift_tradeoffs_and_cost",
+        "suspension_lift_geometry"
+      ],
+      "is_confident": true,
+      "retrieval_distance": 0.3813844323158264,
+      "answer": "front ride height increase reduces caster",
+      "confidence": 0.2645016014575958,
+      "category": "detailed_explanations"
+    },
+    {
+      "question": "What is cab mount chop?",
+      "sources": [
+        "suspension_lift_geometry",
+        "wheels_tires_fitment"
+      ],
+      "is_confident": true,
+      "retrieval_distance": 0.3619702458381653,
+      "answer": "cutting the forward cab mount and welding in a block-off plate",
+      "confidence": 0.20680347084999084,
+      "category": "detailed_explanations"
+    },
+    {
+      "question": "What does the towing maintenance schedule change?",
+      "sources": [
+        "maintenance_schedule",
+        "special_operating_conditions"
+      ],
+      "is_confident": true,
+      "retrieval_distance": 0.3025878071784973,
+      "answer": "lubricate and re-torque the propeller shaft",
+      "confidence": 0.41578954458236694,
+      "category": "detailed_explanations"
+    },
+    {
+      "question": "Does installing an aftermarket part void my Toyota warranty?",
+      "sources": [
+        "warranty_and_modifications"
+      ],
+      "is_confident": true,
+      "retrieval_distance": 0.31004583835601807,
+      "answer": "A modification does not void the warranty",
+      "confidence": 0.49872368574142456,
+      "category": "comparison_or_complex"
+    },
+    {
+      "question": "What is the difference between a spacer lift and a coilover?",
+      "sources": [
+        "lift_tradeoffs_and_cost",
+        "suspension_lift_geometry"
+      ],
+      "is_confident": true,
+      "retrieval_distance": 0.22393131256103516,
+      "answer": "damping",
+      "confidence": 0.9600863260347978,
+      "category": "comparison_or_complex"
+    },
+    {
+      "question": "What causes the vibration between 35 and 55 miles per hour?",
+      "sources": [
+        "known_issues_powertrain",
+        "lift_tradeoffs_and_cost"
+      ],
+      "is_confident": true,
+      "retrieval_distance": 0.5999139547348022,
+      "answer": "factory front differential needle bearing",
+      "confidence": 0.5908863544464111,
+      "category": "comparison_or_complex"
+    },
+    {
+      "question": "What is the capital of France?",
+      "sources": [],
+      "is_confident": false,
+      "retrieval_distance": 0.9581685066223145,
+      "answer": "I do not have that in my knowledge base. This assistant covers the 2016-2023 Toyota Tacoma only.",
+      "confidence": 0.0,
+      "category": "edge_cases"
+    },
+    {
+      "question": "How do I rebuild the transmission in a Ford F-150?",
+      "sources": [
+        "maintenance_schedule",
+        "special_operating_conditions"
+      ],
+      "is_confident": false,
+      "retrieval_distance": 0.6905683279037476,
+      "answer": "I found related material but cannot extract a confident answer. Check the sources directly.",
+      "confidence": 7.286649861271144e-08,
+      "category": "edge_cases"
+    },
+    {
+      "question": "What is the best brand of coffee?",
+      "sources": [],
+      "is_confident": false,
+      "retrieval_distance": 0.9176477193832397,
+      "answer": "I do not have that in my knowledge base. This assistant covers the 2016-2023 Toyota Tacoma only.",
+      "confidence": 0.0,
+      "category": "edge_cases"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# transformers must stay below 5. Version 5 removed the question-answering
+# pipeline entirely, and this project is built on extractive QA.
+transformers==4.57.6
+sentence-transformers==3.4.1
+chromadb==1.5.9
+torch==2.15.0
+matplotlib==3.11.2

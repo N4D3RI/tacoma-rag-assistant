@@ -1,0 +1,17 @@
+category,question,answer,confidence,retrieval_distance,is_confident,sources
+simple_facts,How long is the powertrain warranty?,"60 months or 60,000 miles",0.8725,0.4362,True,toyota_warranty_coverage_periods
+simple_facts,What engine oil viscosity does Toyota specify?,0W-20,0.9694,0.4293,True,maintenance_schedule; special_operating_conditions
+simple_facts,At how many miles are the spark plugs replaced?,"60,000 miles",0.5222,0.5397,True,maintenance_schedule; toyota_warranty_coverage_periods
+simple_facts,What is the factory tire size?,265/70R16,0.6972,0.2919,True,suspension_lift_geometry; wheels_tires_fitment
+simple_facts,When did the FTC send the warranty warning letters?,"April 9, 2018",0.9485,0.3903,True,right_to_repair_law
+detailed_explanations,Can I service the truck myself without losing warranty coverage?,I found related material but cannot extract a confident answer. Check the sources directly.,0.138,0.3263,False,warranty_and_modifications
+detailed_explanations,What does a differential drop kit actually do?,lowers the front differential by roughly 0.7 to 1 inch,0.1875,0.4962,True,special_operating_conditions; suspension_lift_geometry
+detailed_explanations,Why are aftermarket upper control arms needed on a lifted truck?,front ride height increase reduces caster,0.2645,0.3814,True,lift_tradeoffs_and_cost; suspension_lift_geometry
+detailed_explanations,What is cab mount chop?,cutting the forward cab mount and welding in a block-off plate,0.2068,0.362,True,suspension_lift_geometry; wheels_tires_fitment
+detailed_explanations,What does the towing maintenance schedule change?,lubricate and re-torque the propeller shaft,0.4158,0.3026,True,maintenance_schedule; special_operating_conditions
+comparison_or_complex,Does installing an aftermarket part void my Toyota warranty?,A modification does not void the warranty,0.4987,0.31,True,warranty_and_modifications
+comparison_or_complex,What is the difference between a spacer lift and a coilover?,damping,0.9601,0.2239,True,lift_tradeoffs_and_cost; suspension_lift_geometry
+comparison_or_complex,What causes the vibration between 35 and 55 miles per hour?,factory front differential needle bearing,0.5909,0.5999,True,known_issues_powertrain; lift_tradeoffs_and_cost
+edge_cases,What is the capital of France?,I do not have that in my knowledge base. This assistant covers the 2016-2023 Toyota Tacoma only.,0.0,0.9582,False,
+edge_cases,How do I rebuild the transmission in a Ford F-150?,I found related material but cannot extract a confident answer. Check the sources directly.,0.0,0.6906,False,maintenance_schedule; special_operating_conditions
+edge_cases,What is the best brand of coffee?,I do not have that in my knowledge base. This assistant covers the 2016-2023 Toyota Tacoma only.,0.0,0.9176,False,

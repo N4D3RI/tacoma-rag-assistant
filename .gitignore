@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.chroma/
+chroma_db/
+.DS_Store
+.idea/
+.vscode/
