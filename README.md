@@ -168,7 +168,6 @@ build_index.py          Chunk and index, report the distribution
 run_evaluation.py       The 16 question battery
 vocabulary_experiment.py  Original vs revised corpus at four retrieval depths
 make_figures.py         Figures from the saved results
-notebook/               The graded submission notebook
 results/                JSON, CSV and the run log
 figures/                PNG output
 ```
