@@ -19,7 +19,6 @@ from rag_assistant import (
     EMBEDDING_MODEL,
     build_chunks,
     build_collection,
-    chunk_document,
 )
 
 RESULTS_DIR = Path("results")

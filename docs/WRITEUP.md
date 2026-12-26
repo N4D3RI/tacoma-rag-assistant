@@ -38,7 +38,7 @@ problem this assistant solves.
 | edge cases (out of scope) | 0/3 | refused | 0.86 |
 | **total** | **12/16 (75%)** | | |
 
-![Confident answers and mean confidence by question type](figures/performance_by_category.png)
+![Confident answers and mean confidence by question type](../figures/performance_by_category.png)
 
 The four non answers are either correct refusals or questions the extractive
 head structurally cannot handle. None are wrong answers, which was the design
@@ -56,7 +56,7 @@ Retrieval was not broken. The vocabulary was.
 **nowhere** in the knowledge base. The document said "0W-20 full synthetic" and
 never used the word an owner would actually type.
 
-![Original corpus versus revised corpus](figures/vocabulary_experiment.png)
+![Original corpus versus revised corpus](../figures/vocabulary_experiment.png)
 
 Rewriting five passages to carry the user's term alongside the manufacturer's
 value took the probe set from 0/6 to 4/6, and the oil question from a wrong
@@ -93,7 +93,7 @@ They catch different failures, which is the entire point:
   answer. Retrieval returned a plausible chunk, but no span in it answers the
   question.
 
-![The two gates](figures/two_gate_scatter.png)
+![The two gates](../figures/two_gate_scatter.png)
 
 One gate alone misses half the failure modes. A confidence only system
 hallucinates on off topic questions, because the extractive head will always
@@ -103,7 +103,7 @@ Tacoma questions the corpus never covered.
 The floor is **measured, not guessed**. In domain queries land between 0.22 and
 0.60. Out of domain queries land between 0.69 and 0.96.
 
-![Retrieval distance per question](figures/retrieval_distance_per_question.png)
+![Retrieval distance per question](../figures/retrieval_distance_per_question.png)
 
 0.90 is deliberately conservative, near the top of the out of domain band
 rather than in the middle of the gap, because a false refusal costs less than a
@@ -129,7 +129,7 @@ useless without the clause that follows it.
 Every chunk is prefixed with its document title, so the embedding carries
 topical context even when the chunk body is a bare list of figures.
 
-![Chunk length and chunks per document](figures/chunking.png)
+![Chunk length and chunks per document](../figures/chunking.png)
 
 11 documents become 52 chunks, mean length 449 characters.
 

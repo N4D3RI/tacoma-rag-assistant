@@ -6,17 +6,10 @@ from __future__ import annotations
 
 import logging
 import re
-import warnings
-from typing import Dict, List, Optional
-
-warnings.filterwarnings("ignore")
-logging.getLogger("transformers").setLevel(logging.ERROR)
-
-import chromadb
-from chromadb.utils import embedding_functions
-from transformers import pipeline as hf_pipeline
 
 from knowledge_base import knowledge_base
+
+logging.getLogger("transformers").setLevel(logging.ERROR)
 
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 QA_MODEL = "distilbert-base-cased-distilled-squad"
@@ -45,7 +38,7 @@ LOW_CONFIDENCE = (
 
 def chunk_document(
     text: str, chunk_size: int = CHUNK_SIZE, chunk_overlap: int = CHUNK_OVERLAP
-) -> List[str]:
+) -> list[str]:
     """Split a document into overlapping chunks without cutting a sentence.
 
     The sentence boundary rule matters more than the size. A sentence that
@@ -58,7 +51,7 @@ def chunk_document(
         return []
 
     sentences = re.split(r"(?<=[.!?])\s+", text)
-    chunks: List[str] = []
+    chunks: list[str] = []
     current = ""
 
     for sentence in sentences:
@@ -75,7 +68,7 @@ def chunk_document(
     return chunks
 
 
-def build_chunks(kb: Dict[str, str] = None):
+def build_chunks(kb: dict[str, str] | None = None):
     """Chunk every document and attach metadata.
 
     Each chunk is prefixed with its document title so the embedding carries
@@ -96,6 +89,10 @@ def build_chunks(kb: Dict[str, str] = None):
 
 def build_collection(verbose: bool = True):
     """Embed every chunk and index it in a fresh in memory Chroma collection."""
+    import chromadb
+    from chromadb.errors import NotFoundError
+    from chromadb.utils import embedding_functions
+
     documents, metadatas, ids = build_chunks()
 
     client = chromadb.Client()
@@ -105,8 +102,8 @@ def build_collection(verbose: bool = True):
 
     try:
         client.delete_collection(COLLECTION_NAME)
-    except Exception:
-        pass
+    except NotFoundError:
+        pass  # first run, nothing to replace
 
     collection = client.create_collection(
         name=COLLECTION_NAME,
@@ -133,6 +130,9 @@ def build_collection(verbose: bool = True):
 
 
 def load_qa_model():
+    """Load the extractive reader. Imported here so the module stays light to test."""
+    from transformers import pipeline as hf_pipeline
+
     return hf_pipeline("question-answering", model=QA_MODEL)
 
 
@@ -152,20 +152,20 @@ class RAGAssistant:
         self.retrieval_floor = retrieval_floor
 
     def retrieve(
-        self, query: str, n_results: int = 3, source_filter: Optional[str] = None
-    ) -> Dict:
+        self, query: str, n_results: int = 3, source_filter: str | None = None
+    ) -> dict:
         kwargs = {"query_texts": [query], "n_results": n_results}
         if source_filter:
             kwargs["where"] = {"source": source_filter}
         return self.collection.query(**kwargs)
 
-    def generate_answer(self, question: str, context: str) -> Dict:
+    def generate_answer(self, question: str, context: str) -> dict:
         result = self.qa_model(question=question, context=context)
         return {"answer": result["answer"], "confidence": result["score"]}
 
     def ask(
-        self, question: str, n_results: int = 3, source_filter: Optional[str] = None
-    ) -> Dict:
+        self, question: str, n_results: int = 3, source_filter: str | None = None
+    ) -> dict:
         """Answer a question, or refuse.
 
         Gate one is the retrieval floor. If the nearest chunk is further away
@@ -209,7 +209,7 @@ class RAGAssistant:
             "is_confident": confident,
         }
 
-    def format_response(self, result: Dict) -> str:
+    def format_response(self, result: dict) -> str:
         lines = [f"  A: {result['answer']}"]
         lines.append(
             f"     confidence {result['confidence']:.1%} | "

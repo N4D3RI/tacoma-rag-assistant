@@ -126,8 +126,8 @@ def main() -> None:
     print("=" * 76)
     print(f"{'depth':<10}{'original':>12}{'revised':>12}")
     for depth in DEPTHS:
-        print(f"{depth:<10}{f'{original[depth]['hits']}/6':>12}"
-              f"{f'{revised[depth]['hits']}/6':>12}")
+        before, after = f"{original[depth]['hits']}/6", f"{revised[depth]['hits']}/6"
+        print(f"{depth:<10}{before:>12}{after:>12}")
     print("-" * 76)
     print(f"best: {best_original}/6 -> {best_revised}/6")
     print()

@@ -187,9 +187,9 @@ def figure_vocabulary(experiment: dict) -> None:
     ax.bar([p + width / 2 for p in positions], revised, width,
            label="user vocabulary added", color=IN_DOMAIN_COLOR)
 
-    for position, value in zip(positions, original):
+    for position, value in zip(positions, original, strict=True):
         ax.text(position - width / 2, value + 0.08, str(value), ha="center", fontsize=9)
-    for position, value in zip(positions, revised):
+    for position, value in zip(positions, revised, strict=True):
         ax.text(position + width / 2, value + 0.08, str(value), ha="center", fontsize=9)
 
     ax.set_xticks(list(positions))
