@@ -4,8 +4,6 @@ A retrieval augmented generation system that answers questions about repairing
 and modifying a 3rd generation Toyota Tacoma (2016 to 2023), covering the legal
 side and the engineering side in one place.
 
-Built for Sprint 16 of the TripleTen AI and Machine Learning program.
-
 **12 of 16 test questions answered confidently. All 3 out of scope questions
 correctly refused.**
 
@@ -162,7 +160,7 @@ the other does not. Picking a winner would have hidden the useful part.
 
 ```
 knowledge_base.py       The 11 documents
-knowledge_base_v1.py    The pre rewrite corpus, kept for the vocabulary experiment
+knowledge_base_original.py  The pre rewrite corpus, kept for the vocabulary experiment
 rag_assistant.py        Chunker, indexer, RAGAssistant with both gates
 build_index.py          Chunk and index, report the distribution
 run_evaluation.py       The 16 question battery
@@ -228,3 +226,7 @@ fails with a `KeyError` pointing at the v5 migration guide. This project pins
 
 ChromaDB also rejects collection names shorter than three characters, with a
 validation error that does not say so clearly.
+
+---
+
+Originally built during the TripleTen AI and Machine Learning program.

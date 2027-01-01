@@ -26,7 +26,7 @@ import chromadb
 from chromadb.utils import embedding_functions
 
 import knowledge_base as kb_revised
-import knowledge_base_v1 as kb_original
+import knowledge_base_original as kb_original
 from rag_assistant import (
     EMBEDDING_MODEL,
     RAGAssistant,
